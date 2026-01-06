@@ -1,0 +1,42 @@
+<p>dashboard works!</p>
+
+<!-- <div *ngIf="loading">Chargement des données...</div>
+<div *ngIf="error">Erreur lors du chargement des données. Vérifiez votre API.</div>
+
+<div *ngIf="!loading && !error"> -->
+
+
+  <section>
+    <h2>Les jeux les mieux notés</h2>
+    <div>
+      @for (game of topGames; track game.id) {
+        <h3>{{ game.title }}</h3>
+        <p>Note : {{ game.rating }}</p>
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2>Les jeux les plus récents</h2>
+    <div>
+      @for (game of recentGames; track game.id) {
+        <h3>{{ game.title }}</h3>
+        <p>Date : {{ game.releaseYear }}</p>
+      }
+    </div>
+  </section>
+
+
+  <section>
+    <h2>Nombre de jeux par note</h2>
+    <div>
+      @for (stat of ratingStats; track stat.rating) {
+        <h3>Note: {{ stat.rating }} </h3>
+        <p>{{ stat.total }} jeux</p>
+      }
+    </div>
+  </section>
+}
+
+
+
